@@ -164,12 +164,14 @@ export const RunStartQuest: Quest = {
       name: "Do Pullls",
       completed: () => 5 - get("_roninStoragePulls").split(",").length <= args.savepulls,
       do: () => {
-        if (storageAmount($item`tobiko marble soda`) === 0) buyUsingStorage($item`tobiko marble soda`, 1);
+        if (storageAmount($item`tobiko marble soda`) === 0)
+          buyUsingStorage($item`tobiko marble soda`, 1);
         takeStorage($item`Great Wolf's beastly trousers`, 1);
         takeStorage($item`meteorite necklace`, 1);
         takeStorage($item`Stick-Knife of Loathing`, 1);
         takeStorage($item`Staff of Simmering Hatred`, 1);
         takeStorage($item`tobiko marble soda`, 1);
+        takeStorage($item`Treads of Hatred`, 1);
       },
       limit: { tries: 1 },
     },
@@ -288,7 +290,7 @@ export const RunStartQuest: Quest = {
     {
       name: "Mummery",
       completed: () =>
-        get("_mummeryMods").includes(`Experience (${myPrimestat().toString()})`) ||
+        get("_mummeryMods").includes(`${myPrimestat().toString()} Experience`) ||
         !have($item`mumming trunk`) ||
         args.savemumming,
       do: (): void => {

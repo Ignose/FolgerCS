@@ -1229,7 +1229,7 @@ export const LevelingQuest: Quest = {
         have($familiar`Patriotic Eagle`) &&
         get("snojoAvailable") &&
         args.useonefam === $familiar.none,
-      completed: () => get("_citizenZone").includes("Snowman"),
+      completed: () => get("_citizenZone") === $location`The X-32-F Combat Training Snowman`,
       do: $location`The X-32-F Combat Training Snowman`,
       combat: new CombatStrategy().macro(
         Macro.if_(
@@ -1286,7 +1286,7 @@ export const LevelingQuest: Quest = {
       completed: () =>
         have($effect`Citizen of a Zone`) ||
         !have($familiar`Patriotic Eagle`) ||
-        get("_citizenZone").includes("Madness") ||
+        get("_citizenZone") === $location`Madness Bakery` ||
         ((get("_shatteringPunchUsed") >= 3 || !have($skill`Shattering Punch`)) &&
           (get("_gingerbreadMobHitUsed") || !have($skill`Gingerbread Mob Hit`))),
       do: $location`Madness Bakery`,
